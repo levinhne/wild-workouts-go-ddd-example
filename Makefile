@@ -21,6 +21,21 @@ proto:
 	@./scripts/proto.sh trainer
 	@./scripts/proto.sh users
 
+.PHONY: ent
+ent: ent-trainer
+
+.PHONY: ent-trainer
+ent-trainer:
+	@./scripts/ent-generate.sh trainer
+
+.PHONY: ent-trainings
+ent-trainings:
+	@./scripts/ent-generate.sh trainings
+
+.PHONY: ent-users
+ent-users:
+	@./scripts/ent-generate.sh users
+
 .PHONY: lint
 lint:
 	@go-cleanarch -interfaces ports -infrastructure adapters
